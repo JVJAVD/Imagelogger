@@ -1,0 +1,55 @@
+import discord
+from discord.ext import commands
+
+# Configurações
+bot_token = "MTQyODc1OTkyNjQwMjE4NzM2NQ.GIGrZg.n9Wg4BNSHayKAFfmh2ODOF0Wz2sJaZDJaTAH98"
+webhook_url = "https://discord.com/api/webhooks/1400630690269364284/cfP1J2-1f_g6zwgzeZMpA9b7MSo5WI_wZcmRD_lnmewsJ7ymu3B97TZONjme5eE2rb2V"
+image_url = "https://share.google/images/UIgUr0SVdQw5R0grw"
+
+# Cria o bot
+bot = commands.Bot(command_prefix="/")
+
+# Evento de conexão
+@bot.event
+async def on_ready():
+    print(f"Conectado como {bot.user}")
+
+# Comando de imagem logger
+@bot.command(name="imagemenu")
+async def imagemenu(ctx):
+    # Gere a imagem infectada aqui
+    infected_image = generate_infected_image(image_url)
+    
+    # Envie a imagem infectada para o grupo
+    await ctx.send(infected_image)
+    
+    # Aguarde a vítima clicar ou abrir a imagem
+    while True:
+        # Verifique se a vítima clicou ou abriu a imagem
+        if check_victim_action():
+            # Envie os dados da vítima para o usuário
+            victim_data = get_victim_data()
+            await ctx.author.send(victim_data)
+            break
+
+# Função para gerar imagem infectada
+def generate_infected_image(image_url):
+    # Gere a imagem infectada aqui
+    infected_image = base64.b64encode(image_url.encode()).decode()
+    return infected_image
+
+# Função para verificar a ação da vítima
+def check_victim_action():
+    # Verifique a ação da vítima aqui
+    # Retorne True se a vítima clicou ou abriu a imagem
+    # Retorne False caso contrário
+    pass
+
+# Função para obter os dados da vítima
+def get_victim_data():
+    # Obtenha os dados da vítima aqui
+    # Retorne os dados da vítima
+    pass
+
+# Inicia o bot
+bot.run(bot_token)
